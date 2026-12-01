@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate of Achievement - JOSEPH MANTEY</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      padding: 20px;
+    }
+
+    /* A4 Landscape Page */
+    .certificate-page {
+      width: 297mm;
+      height: 210mm;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top corner radial dot motifs */
+    .corner-dots-left {
+      position: absolute;
+      top: -28mm;
+      left: -28mm;
+      width: 82mm;
+      height: 82mm;
+      border-radius: 50%;
+      background-image: radial-gradient(#e07a22 2px, transparent 2px);
+      background-size: 10px 10px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .corner-dots-right {
+      position: absolute;
+      top: -24mm;
+      right: -24mm;
+      width: 78mm;
+      height: 78mm;
+      border-radius: 50%;
+      background-image: radial-gradient(#e07a22 1.8px, transparent 1.8px);
+      background-size: 9px 9px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Header Logos */
+    .header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 44px;
+      padding-top: 22px;
+      z-index: 2;
+    }
+
+    .brand-startocode {
+      font-size: 25px;
+      font-weight: 800;
+      color: #672d8b;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .brand-startocode .o-dot {
+      color: #e86f18;
+    }
+
+    .brand-startocode .sub {
+      display: block;
+      font-size: 7.5px;
+      font-weight: 500;
+      color: #6b7280;
+      text-align: right;
+      margin-top: 2px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-omcp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .omcp-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #e86f18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #672d8b;
+    }
+
+    .omcp-text {
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #1f2937;
+      text-transform: uppercase;
+    }
+
+    .omcp-text strong {
+      font-size: 12px;
+      font-weight: 800;
+      color: #111827;
+      display: block;
+    }
+
+    /* Main Certificate Body */
+    .body-content {
+      text-align: center;
+      z-index: 2;
+      padding: 0 36px;
+      margin-top: 4px;
+    }
+
+    .cert-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      color: #672d8b;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .cert-of-achievement {
+      font-size: 20px;
+      font-weight: 800;
+      color: #672d8b;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .awarded-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #672d8b;
+      margin-bottom: 14px;
+    }
+
+    .recipient-box {
+      display: inline-block;
+      min-width: 440px;
+      border-bottom: 2.5px solid #f59e0b;
+      padding: 0 24px 8px 24px;
+      margin-bottom: 18px;
+    }
+
+    .recipient-name {
+      font-size: 27px;
+      font-weight: 600;
+      color: #ea7b1c;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .program-copy {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #672d8b;
+      line-height: 1.45;
+      max-width: 650px;
+      margin: 0 auto 10px auto;
+    }
+
+    .track-label {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #672d8b;
+      margin-bottom: 14px;
+    }
+
+    /* Centered QR above the footer band */
+    .qr-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .qr-section img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    /* Lower Signatories Row + Full-Width Purple/Orange Footer */
+    .footer-wrapper {
+      z-index: 2;
+      width: 100%;
+    }
+
+    .signatories-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 24px 8px 24px;
+    }
+
+    .stamp-block {
+      text-align: center;
+      width: 110px;
+    }
+
+    .stamp-ring {
+      width: 34px;
+      height: 34px;
+      border: 2px solid #dc2626;
+      border-radius: 50%;
+      margin: 0 auto 2px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .stamp-sig {
+      font-family: 'Caveat', cursive;
+      font-size: 14px;
+      color: #374151;
+      line-height: 1;
+    }
+
+    .stamp-caption {
+      font-size: 6.5px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .dg-block {
+      text-align: center;
+      width: 145px;
+    }
+
+    .dg-sig {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      font-weight: 600;
+      color: #374151;
+      line-height: 0.9;
+    }
+
+    .dg-line {
+      border-top: 1px solid #9ca3af;
+      margin-top: 2px;
+      padding-top: 2px;
+      font-size: 8px;
+      color: #4b5563;
+    }
+
+    /* Bottom Orange Rule + Purple Bar */
+    .orange-strip {
+      height: 4px;
+      background-color: #f37021;
+      width: 100%;
+    }
+
+    .purple-bar {
+      background-color: #6b2d8c;
+      color: #e9d5ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 20px;
+      font-size: 10.5px;
+      letter-spacing: 0.3px;
+    }
+
+    .purple-bar .code-text {
+      color: #ddd6fe;
+      font-family: monospace;
+    }
+
+    .purple-bar .date-text {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .certificate-page {
+        box-shadow: none;
+        margin: 0;
+      }
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="certificate-page">
+    <div class="corner-dots-left"></div>
+    <div class="corner-dots-right"></div>
+
+    <!-- Top Logos -->
+    <div class="header">
+      <div class="brand-startocode">
+        start<span class="o-dot">o</span>code
+        <span class="sub">Powered by <strong>telecel</strong> foundation</span>
+      </div>
+
+      <div class="brand-omcp">
+        <div class="omcp-icon">1M</div>
+        <div class="omcp-text">
+          One Million
+          <strong>CODERS</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="body-content">
+      <div class="cert-script">Certificate</div>
+      <div class="cert-of-achievement">OF ACHIEVEMENT</div>
+
+      <div class="awarded-label">This certificate is awarded to</div>
+
+      <div class="recipient-box">
+        <div class="recipient-name">JOSEPH MANTEY</div>
+      </div>
+
+      <p class="program-copy">
+        For successfully completing the One Million Coders Program (OMCP), demonstrating proficiency in
+      </p>
+
+      <div class="track-label">« Backend PHP Developer »</div>
+
+      <!-- 2nd QR Code centered above the footer -->
+      <div class="qr-section">
+        <img src="ScanCert_itc0107.png" alt="Certificate QR Code" />
+      </div>
+    </div>
+
+    <!-- Footer Area Matching Reference -->
+    <div class="footer-wrapper">
+      <div class="signatories-row">
+        <div class="stamp-block">
+          <div class="stamp-ring">TGF</div>
+          <div class="stamp-sig">Telecel</div>
+          <div class="stamp-caption">Telecel Group Foundation</div>
+        </div>
+
+        <div class="dg-block">
+          <div class="dg-sig">Director-General</div>
+          <div class="dg-line">Director-General GI-KACE</div>
+        </div>
+      </div>
+
+      <div class="orange-strip"></div>
+      <div class="purple-bar">
+        <span class="code-text">991dc86d-b78e-4b46-97b2-b9deb127f1b6</span>
+        <span class="date-text">Date: 18 November 2026</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
